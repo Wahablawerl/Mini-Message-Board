@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      .detail-card {
+        border: 2px solid #007bff;
+        padding: 20px;
+        border-radius: 8px;
+        max-width: 600px;
+      }
+      .detail-text {
+        font-size: 1.2em;
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+      .detail-meta {
+        font-style: italic;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <p><a href="/">← Back to Message Board</a></p>
+
+    <div class="detail-card">
+      <h2>Message from <%= message.user %></h2>
+      <p class="detail-text"><%= message.text %></p>
+      <p class="detail-meta">
+        Posted on: **<%= message.added.toLocaleDateString() %>** at **<%=
+        message.added.toLocaleTimeString() %>**
+      </p>
+    </div>
+  </body>
+</html>

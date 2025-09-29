@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      .message-card {
+        border: 1px solid #ccc;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+      }
+      .message-user {
+        font-weight: bold;
+        color: #333;
+      }
+      .message-date {
+        font-size: 0.8em;
+        color: #666;
+        margin-top: 5px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1><%= title %></h1>
+
+    <p><a href="/new">**Add a New Message**</a></p>
+
+    <hr />
+
+    <% messages.forEach(function(message, i) { %>
+    <div class="message-card">
+      <p>
+        <span class="message-text">**<%= message.text %>**</span>
+      </p>
+      <span class="message-user">From: <%= message.user %></span>
+      <span class="message-date"
+        >Added on: <%= message.added.toLocaleDateString() %> at <%=
+        message.added.toLocaleTimeString() %></span
+      >
+
+      <p><a href="/message/<%= i %>">**Open Details**</a></p>
+    </div>
+    <% }); %>
+  </body>
+</html>
